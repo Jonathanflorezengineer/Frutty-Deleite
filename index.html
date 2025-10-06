@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Frutty Deleite — El sabor de la vida</title>
+  <meta name="description" content="Frutty Deleite - Menú digital. Desayunos, almuerzos, comidas rápidas, frutería y bebidas. Adaptable móvil, tablet, desktop." />
+  <!-- Tailwind Play CDN: rápido, sin build (ideal para GitHub Pages). -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts: Montserrat + Open Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --verde:#8BC34A;
+      --naranja:#FF9800;
+      --gris:#E0E0E0;
+      --fondo:#000000;
+    }
+    body { font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: var(--fondo); color: white; -webkit-font-smoothing:antialiased; }
+    .brand { font-family: "Montserrat", sans-serif; letter-spacing: .5px; }
+    .sticker-space { min-width: 120px; border-left: 1px dashed rgba(255,255,255,0.06); padding-left: 12px; text-align:right; color: var(--gris); }
+    .price-placeholder { display:inline-block; width:100px; height:28px; border-radius:6px; background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.06); vertical-align:middle; }
+    .modal-backdrop { background: rgba(0,0,0,0.75); }
+    .accent-verde { color: var(--verde); }
+    .accent-naranja { color: var(--naranja); }
+    .icon-line { stroke: currentColor; stroke-width:1.5; }
+    /* WhatsApp floating */
+    .whatsapp-float { position: fixed; right: 18px; bottom: 18px; z-index: 60; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Header -->
+  <header class="w-full border-b border-white/6">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Isotipo -->
+        <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" class="">
+            <path d="M12 3c2 0 4 1 5 3 1 2 1 4-1 6-2 2-4 5-4 5s-2-3-4-5c-2-2-2-4-1-6 1-2 3-3 5-3z" fill="#FF9800"/>
+            <path d="M12 3c.5 0 1 .1 1.5.3" stroke="#8BC34A" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M10 2c0 .6-.6 1.2-1.4 1" stroke="#8BC34A" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-2xl brand font-extrabold">Frutty Deleite</div>
+          <div class="text-xs text-white/70 -mt-1 italic">El sabor de la vida</div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex gap-6 items-center text-sm">
+        <a href="#desayunos" class="hover:text-white/100 text-white/80">Desayunos</a>
+        <a href="#almuerzos" class="hover:text-white/100 text-white/80">Almuerzos</a>
+        <a href="#acarta" class="hover:text-white/100 text-white/80">A la Carta</a>
+        <a href="#rapidas" class="hover:text-white/100 text-white/80">Rápidas</a>
+        <a href="#fruteria" class="hover:text-white/100 text-white/80">Frutería</a>
+        <a href="#bebidas" class="hover:text-white/100 text-white/80">Bebidas</a>
+        <a href="#combos" class="px-3 py-1 rounded bg-[var(--naranja)]/10 text-[var(--naranja)]">Combos</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="tel:+573001234567" class="text-sm px-3 py-1 bg-white/5 rounded hover:bg-white/6">📱 Pedidos</a>
+        <button id="btn-open-menu" class="md:hidden p-2 bg-white/5 rounded">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="max-w-6xl mx-auto px-4 py-8 md:py-12">
+    <!-- Hero / Portada -->
+    <section class="grid md:grid-cols-2 gap-8 items-center mb-10">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold brand leading-tight">Sabor. Frescura. Alegría.</h1>
+        <p class="mt-4 text-white/70 max-w-2xl">Desayunos, almuerzos y frutería gourmet en la esquina. Ingredientes frescos, platos caseros y delicia artesanal.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="#almuerzos" class="px-5 py-3 rounded bg-[var(--verde)] text-black font-semibold shadow">Ver Almuerzos</a>
+          <a href="#fruteria" class="px-5 py-3 rounded border border-white/8 text-white/90">Ver Frutería</a>
+        </div>
+        <div class="mt-6 text-sm text-white/60">
+          <div>📍 Esquina Compensar (Calle 139) • A una cuadra de TransMilenio Transversal 91</div>
+        </div>
+      </div>
+
+      <figure class="rounded-xl overflow-hidden shadow-lg">
+        <img id="heroImage" src="https://images.unsplash.com/photo-1546097544-caa9fb1a3b4a?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=3f2bb36b1fb2c5a5c9a5f2f039dad6e6" alt="Ensalada de frutas Frutty Deleite" class="w-full h-64 object-cover md:h-96" />
+      </figure>
+    </section>
+
+    <!-- Two-column layout: categories + content -->
+    <section class="grid md:grid-cols-4 gap-8">
+      <!-- Sidebar categories -->
+      <aside class="md:col-span-1">
+        <div class="bg-white/3 rounded-lg p-4 sticky top-6">
+          <h3 class="font-semibold text-white">Categorías</h3>
+          <ul id="categoryList" class="mt-3 space-y-2 text-sm"></ul>
+          <div class="mt-4 text-xs text-white/60">
+            <div>📌 Espacios preparados para stickers de precios.</div>
+            <div class="mt-2">📷 Contraportada: QR con galería completa.</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main content: categories and product lists -->
+      <div class="md:col-span-3 space-y-8">
+
+        <!-- DESAYUNOS -->
+        <section id="desayunos" class="bg-white/3 rounded-lg p-4">
+          <header class="flex items-center justify-between">
+            <div>
+              <h4 class="text-lg font-semibold">☀️ Desayunos</h4>
+              <p class="text-sm text-white/70">Comienza tu día con sabor y energía.</p>
+            </div>
+          </header>
+          <div class="mt-4 space-y-4" id="desayunosRows"></div>
+        </section>
+
+        <!-- ALMUERZOS -->
+        <section id="almuerzos" class="bg-white/3 rounded-lg p-4">
+          <header class="flex items-center justify-between">
+            <div>
+              <h4 class="text-lg font-semibold">🍽️ Almuerzos & Platos del día</h4>
+              <p class="text-sm text-white/70">Opciones con gramajes claros. Espacio para 2 precios (cuando aplique).</p>
+            </div>
+          </header>
+          <div class="mt-4" id="almuerzosRows"></div>
+        </section>
+
+        <!-- A LA CARTA -->
+        <section id="acarta" class="bg-white/3 rounded-lg p-4">
+          <header class="flex items-center justify-between">
+            <div>
+              <h4 class="text-lg font-semibold">🥗 A la Carta (Gramajes)</h4>
+              <p class="text-sm text-white/70">El cliente puede elegir 200g o 300g cuando aplique. Acompañamientos debajo.</p>
+            </div>
+          </header>
+          <div class="mt-4" id="acartaRows"></div>
+        </section>
+
+        <!-- COMIDAS RÁPIDAS -->
+        <section id="rapidas" class="bg-white/3 rounded-lg p-4">
+          <header class="flex items-center justify-between">
+            <div>
+              <h4 class="text-lg font-semibold">🍔 Comidas Rápidas</h4>
+              <p class="text-sm text-white/70">Tamaños: L / XL / XXL o Party Size.</p>
+            </div>
+          </header>
+          <div id="rapidasRows" class="mt-4 space-y-4"></div>
+        </section>
+
+        <!-- FRUTERÍA / POSTRES -->
+        <section id="fruteria" class="bg-white/3 rounded-lg p-4">
+          <header class="flex items-center justify-between">
+            <div>
+              <h4 class="text-lg font-semibold">🍓 Frutería & Postres</h4>
+              <p class="text-sm text-white/70">Ensaladas de fruta, copas y postres caseros.</p>
+            </div>
+          </header>
+          <div id="fruteriaRows" class="mt-4 space-y-4"></div>
+        </section>
+
+        <!-- BEBIDAS -->
+        <section id="bebidas" class="bg-white/3 rounded-lg p-4">
+          <header class="flex items-center justify-between">
+            <div>
+              <h4 class="text-lg font-semibold">🍹 Bebidas</h4>
+              <p class="text-sm text-white/70">Cantidad en oz / ml. Espacio para colocar precio con sticker.</p>
+            </div>
+          </header>
+          <div id="bebidasRows" class="mt-4 space-y-4"></div>
+        </section>
+
+        <!-- COMBOS -->
+        <section id="combos" class="bg-white/3 rounded-lg p-4">
+          <header class="flex items-center justify-between">
+            <div>
+              <h4 class="text-lg font-semibold accent-naranja">🥡 Combos & Promos</h4>
+              <p class="text-sm text-white/70">Combos pensados para aumentar el ticket promedio.</p>
+            </div>
+          </header>
+          <div id="combosRows" class="mt-4 space-y-4"></div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- Footer / contraportada -->
+    <footer class="mt-12 border-t border-white/6 pt-6 pb-10">
+      <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-6 items-start">
+        <div>
+          <h5 class="font-semibold">Frutty Deleite</h5>
+          <p class="text-sm text-white/70">El sabor de la vida — Esquina Compensar (Calle 139) • TransMilenio Transversal 91</p>
+          <p class="mt-3 text-sm">Horario: Lun-Sab 6:00am - 8:30pm</p>
+        </div>
+        <div>
+          <h6 class="font-semibold">Promociones</h6>
+          <div class="text-sm text-white/70 mt-2">Sección preparada para stickers semanales — usa la contraportada impresa.</div>
+        </div>
+        <div>
+          <h6 class="font-semibold">Contacto</h6>
+          <div class="mt-2">
+            <div class="text-sm">📲 WhatsApp: <a href="https://wa.me/573001234567" class="text-white/90">+57 300 1234567</a></div>
+            <div class="text-sm mt-1">📸 Instagram: <span class="text-white/90">@fruttydeleite</span></div>
+            <div class="mt-3">
+              <div class="text-sm">QR galería completa y pedidos</div>
+              <div class="mt-2 w-28 h-28 bg-white/6 rounded grid place-items-center text-sm">QR</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Modal product detail -->
+  <div id="modal" class="fixed inset-0 hidden modal-backdrop z-50 items-center justify-center p-4">
+    <div class="bg-black rounded-xl max-w-3xl w-full shadow-xl overflow-hidden">
+      <div class="md:flex">
+        <div class="md:w-1/2">
+          <img id="modalImage" src="" alt="Foto del plato" class="w-full h-64 object-cover"/>
+        </div>
+        <div class="md:w-1/2 p-6">
+          <h3 id="modalTitle" class="text-xl font-semibold"></h3>
+          <p id="modalDesc" class="mt-2 text-white/70"></p>
+
+          <div class="mt-4">
+            <h6 class="text-sm font-semibold">Presentaciones</h6>
+            <div id="modalGramajes" class="mt-2 text-sm text-white/70"></div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between gap-4">
+            <div class="flex-1">
+              <div class="text-xs text-white/60">Precio</div>
+              <div id="modalPrices" class="mt-2 text-lg font-bold"></div>
+            </div>
+
+            <div class="w-28">
+              <button id="modalClose" class="w-full py-2 px-3 bg-[var(--verde)] text-black rounded font-semibold">Cerrar</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp floating button -->
+  <a class="whatsapp-float" href="https://wa.me/573001234567" target="_blank" rel="noopener" aria-label="Chatear por WhatsApp">
+    <div class="w-14 h-14 rounded-full bg-[#25D366] shadow-lg flex items-center justify-center">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M20.52 3.478A11.966 11.966 0 0 0 12 .5C6.201.5 1.5 5.201 1.5 11c0 2.03.544 3.913 1.57 5.557L.6 22l5.1-1.35A11.96 11.96 0 0 0 12 22.5c5.799 0 10.5-4.701 10.5-10.5 0-2.99-1.28-5.76-3.98-7.52z" fill="#fff"/><path d="M17.1 14.8c-.3-.15-1.76-.86-2.04-.96-.28-.1-.48-.15-.69.15-.2.3-.78.96-.96 1.16-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.78-1.65-2.08-.17-.3-.02-.46.13-.62.14-.14.3-.36.45-.54.15-.18.2-.3.3-.5.1-.2 0-.38-.02-.57-.02-.18-.69-1.74-.95-2.4-.25-.62-.51-.54-.69-.55l-.59-.01c-.2 0-.52.07-.8.36-.28.29-1.07 1.04-1.07 2.53 0 1.49 1.1 2.93 1.25 3.13.14.2 2.15 3.45 5.21 4.83 3.06 1.37 3.06.91 3.61.85.55-.06 1.76-.72 2.01-1.41.25-.69.25-1.28.18-1.41-.06-.13-.25-.2-.55-.36z" fill="#fff"/></svg>
+    </div>
+  </a>
+
+  <!-- Script: data + render -->
+  <script>
+    /*****************************************************************
+     * MENÚ: Productos + precios (precios tomados del inventario POS)
+     * Nota: los precios están en formato numérico (COP). Puedes cambiarlos.
+     *****************************************************************/
+    const MENU = {
+      "Desayunos": [
+        {id:"d1", name:"Caldo de Costilla", desc:"Huevos al gusto, pan o arepa, café o chocolate", img:"https://images.unsplash.com/photo-1604908177522-6d4c6d3a1d16?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8e6b1a7c6d9f8f0b", price:14000},
+        {id:"d2", name:"Calentado Tradicional Paisa", desc:"Huevo frito, arepa, bebida caliente", img:"https://images.unsplash.com/photo-1603052875442-0c7a7bd1d4f2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=a2b78f9f8b2f3c9f", price:15000},
+        {id:"d3", name:"Changua Clásica", desc:"Almojábana casera, queso, bebida caliente", img:"https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=9b68f2ae2b7d9a8b", price:12000},
+        {id:"d4", name:"Tamal Casero", desc:"Pan o arepa y chocolate", img:"https://images.unsplash.com/photo-1604908177099-3a3f4dfb1f4b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=4b2a3d9c1b9c1f2a", price:13000},
+        {id:"d5", name:"Omelet de la Casa", desc:"Relleno a elección, pan o arepa", img:"https://images.unsplash.com/photo-1605902711622-cfb43c44367c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=73a4b2f9bdf2", price:14000},
+        {id:"d6", name:"Porción de Fruta Fresca", desc:"Fruta de temporada, porción generosa", img:"https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7e5b7f0b4a9b", price:8000}
+      ],
+
+      "Almuerzos": [
+        {id:"a1", name:"Almuerzo Gourmet", desc:"Proteína 150g • Sopa del día • Arroz • Ensalada fresca • Bebida", gramajes:["150g"], img:"https://images.unsplash.com/photo-1604909053336-9c8a7d9a5b7f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b1c3d4e", price:16000},
+        {id:"a2", name:"Almuerzo Signature", desc:"Proteína 200g • Sopa del día • Arroz • Ensalada premium • Bebida", gramajes:["200g"], img:"https://images.unsplash.com/photo-1604909053456-1f9c7d2a9a3c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=4e5f6a7b", price:18000},
+        {id:"a3", name:"Bandeja sin Sopa", desc:"Proteína 150g • Arroz • Ensalada • Bebida", gramajes:["150g"], img:"https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3a2b4c5d", price:15000},
+        {id:"a4", name:"Para Llevar", desc:"Empaque seguro • Porción estándar • Bebida", gramajes:["150g"], img:"https://images.unsplash.com/photo-1589923188900-6f3b9a8d1d6a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6f4f2a1b", price:15000}
+      ],
+
+      "A la Carta": [
+        {id:"c1", name:"Churrasco de Res", desc:"Patacón o papa francesa • Ensalada", gramajes:["200g","300g"], img:"https://images.unsplash.com/photo-1604908177615-0a5f9d9a3b2c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=12f3e4b", price1:22000, price2:27000},
+        {id:"c2", name:"Lomo de Cerdo a la Plancha", desc:"Patacón o papa francesa • Ensalada", gramajes:["200g","300g"], img:"https://images.unsplash.com/photo-1604908177688-2c9b7a6a3b1a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b3c4d5e", price1:18000, price2:23000},
+        {id:"c3", name:"Pechuga (Plancha/Gratinada)", desc:"Patacón o papa francesa • Ensalada", gramajes:["200g","300g"], img:"https://images.unsplash.com/photo-1604908177598-1a4c7b3a2d1b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7c6b5a4d", price1:17000, price2:22000},
+        {id:"c4", name:"Mojarra Frita", desc:"350g • Patacón o papa francesa • Ensalada", gramajes:["350g"], img:"https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8a9b0c1d", price:25000},
+        {id:"c5", name:"Trucha Asada", desc:"350g • Patacón o papa francesa • Ensalada", gramajes:["350g"], img:"https://images.unsplash.com/photo-1560347876-aeef00ee58a1?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6c7b8d9e", price:27000},
+        {id:"c6", name:"Costillas BBQ", desc:"300g • Patacón o papa francesa • Ensalada", gramajes:["300g"], img:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5d4c3b2a", price:28000},
+        {id:"c7", name:"Mixta de Carnes", desc:"300g • Papa francesa • Ensalada", gramajes:["300g"], img:"https://images.unsplash.com/photo-1555992336-cbf4f0f4d7b1?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3a2b1c4d", price:30000}
+      ],
+
+      "Comidas Rápidas": [
+        {id:"r1", name:"Hamburguesa Gourmet", desc:"Carne 100g / 180g / 260g • Papa francesa • Salsas", sizes:["L","XL","XXL"], img:"https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=9f8e7d6c", priceL:12000, priceXL:15000, priceXXL:18000},
+        {id:"r2", name:"Mazorcada", desc:"Mazorca con queso y acompañamientos", sizes:["Individual","XL","Party Size"], img:"https://images.unsplash.com/photo-1617191510396-c0b9b9d9b5e4?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=4b3c2d1e", priceInd:16000, priceXL:23000, priceParty:32000},
+        {id:"r3", name:"Perro Clásico", desc:"Pan artesanal • Salsas • Papas", sizes:["Sencillo","XL","Familiar"], img:"https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b1a3c4d", priceS:9000, priceXL:13000, priceF:19000},
+        {id:"r4", name:"Salchipapa", desc:"Huevo de codorniz, salsas • Opcional queso", sizes:["L","XL","XXL"], img:"https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=9f8e7d6c", priceL:12000, priceXL:15000, priceXXL:19000},
+        {id:"r5", name:"Picada Deleite", desc:"Arepa, papa, chorizo, variedad", sizes:["Mini","L","XL","Fiesta"], img:"https://images.unsplash.com/photo-1604908177661-9b8c4d2f7f1b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1a2b3c4d", priceMini:22000, priceL:28000, priceXL:35000, priceFiesta:40000},
+        {id:"r6", name:"Arepa Rellena", desc:"Relleno a elección (pollo, carne, jamón y queso)", sizes:["Individual","Doble"], img:"https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5d4c3b2a", priceSimple:10000, priceDoble:16000}
+      ],
+
+      "Frutería": [
+        {id:"f1", name:"Fresas con Crema", sizes:["Grande","Pequeña"], desc:"Fresas frescas • Crema batida", img:"https://images.unsplash.com/photo-1506089676908-3592f7389d4d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=0a1b2c3d", priceGrande:14000, pricePeq:9000},
+        {id:"f2", name:"Salpicón Tropical", sizes:["Con Helado","Sin Helado"], desc:"Frutas de temporada • Jugo cítrico", img:"https://images.unsplash.com/photo-1495195134817-aeb325a55b65?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2a3b4c5d", priceConHelado:12000, priceSinHelado:15000},
+        {id:"f3", name:"Banana Split", sizes:["1 porción"], desc:"Helado artesanal • Toppings", img:"https://images.unsplash.com/photo-1542435503-956c469947f6?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3c4d5e6f", price:12000},
+        {id:"f4", name:"Brownie con Helado", sizes:["1 porción"], desc:"Brownie casero • Helado", img:"https://images.unsplash.com/photo-1599785209791-7e4f4f3b2f8a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=4d5e6f7a", price:15000},
+        {id:"f5", name:"Copa de Helado", sizes:["1 porción"], desc:"Helado artesanal • Salsas", img:"https://images.unsplash.com/photo-1551022372-3d954f7f9a1f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5e6f7a8b", price:14000},
+        {id:"f6", name:"Ensalada de Fruta", sizes:["20 combinaciones"], desc:"Variedad según temporada", img:"https://images.unsplash.com/photo-1506806732259-39c2d0268443?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6f7a8b9c", price:6000}
+      ],
+
+      "Bebidas": [
+        {id:"b1", name:"Jugo en Agua", sizes:["16 oz"], desc:"Jugo natural del día (en agua)", img:"https://images.unsplash.com/photo-1560806887-1f8e2a5b1c30?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7a8b9c0d", price:7000},
+        {id:"b2", name:"Jugo en Leche", sizes:["16 oz"], desc:"Jugo natural en leche", img:"https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8b9c0d1e", price:7000},
+        {id:"b3", name:"Limonada Natural", sizes:["16 oz"], desc:"Limón fresco, poco azúcar", img:"https://images.unsplash.com/photo-1556910103-1e63f6f7c6d9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=9c0d1e2f", price:10000},
+        {id:"b4", name:"Batido Energético", sizes:["16 oz"], desc:"Batido especial para energía", img:"https://images.unsplash.com/photo-1604908177522-6d4c6d3a1d16?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8e6b1a7c6d9f8f0b", price:15000},
+        {id:"b5", name:"Batido Proteico", sizes:["16 oz"], desc:"Con suplemento proteico opcional", img:"https://images.unsplash.com/photo-1604909053336-9c8a7d9a5b7f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b1c3d4e", price:14000},
+        {id:"b6", name:"Malteada", sizes:["16 oz"], desc:"Malteada cremosa", img:"https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=0f1e2d3c", price:5000},
+        {id:"b7", name:"Aromática", sizes:["10 oz"], desc:"Infusión de hierbas o fruta", img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1a2b3c4d", price:3000},
+        {id:"b8", name:"Café / Tinto", sizes:["7 oz"], desc:"Tinto colombiano", img:"https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8f7e6d5c", price:6000},
+        {id:"b9", name:"Chocolate / Milo", sizes:["8 oz"], desc:"Bebida caliente", img:"https://images.unsplash.com/photo-1526318472351-c75fcf0704d9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b3c4d5e", price:4000},
+        {id:"b10", name:"Gaseosa", sizes:["250 / 350 / 500 ml"], desc:"Refresco", img:"https://images.unsplash.com/photo-1541542684-2d6f9d2492c9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3c4d5e6f", price250:6000, price350:4000, price500:6000},
+        {id:"b11", name:"Agua", sizes:["300 / 600 ml"], desc:"Agua embotellada", img:"https://images.unsplash.com/photo-1528825871115-3581a5387919?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=4d5e6f7a", price300:5000, price600:4000},
+        {id:"b12", name:"Malta", sizes:["Pequeña / Grande"], desc:"Malta tradicional", img:"https://images.unsplash.com/photo-1582719478250-7f218b7f3d2f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5e6f7a8b", priceSmall:5000, priceBig:7000},
+        {id:"b13", name:"Mister Tea", sizes:["400 ml"], desc:"Té frío", img:"https://images.unsplash.com/photo-1562956227-5b9bd3f8e6a0?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6f7a8b9c", price:7000},
+        {id:"b14", name:"Vive 100", sizes:["200 / 350 ml"], desc:"Energizante", img:"https://images.unsplash.com/photo-1604909053456-1f9c7d2a9a3c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=4e5f6a7b", price200:5000, price350:7000}
+      ],
+
+      "Combos": [
+        {id:"co1", name:"Combo Desayuno Exprés", desc:"Caldo pequeño + Tinto + Porción de fruta", img:"https://images.unsplash.com/photo-1604908177522-6d4c6d3a1d16?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8e6b1a7c6d9f8f0b", price:15000},
+        {id:"co2", name:"Combo Almuerzo Ejecutivo", desc:"Almuerzo Signature + Bebida + Postre pequeño", img:"https://images.unsplash.com/photo-1604909053336-9c8a7d9a5b7f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b1c3d4e", price:18000},
+        {id:"co3", name:"Combo Hamburguesa + Papas", desc:"Hamburguesa XL + Papas + Bebida", img:"https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=9f8e7d6c", price:23000},
+        {id:"co4", name:"Combo Familiar Frutería", desc:"Ensalada grande + 2 jugos", img:"https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b1a3c4d", price:32000}
+      ]
+    };
+
+    /***********************
+     * Renders: populate UI
+     ***********************/
+    const categoryKeyMap = {
+      "Desayunos":"Desayunos","Almuerzos":"Almuerzos","A la Carta":"A la Carta",
+      "Comidas Rápidas":"Comidas Rápidas","Frutería":"Frutería","Bebidas":"Bebidas","Combos":"Combos"
+    };
+
+    // Fill sidebar categories
+    const catList = document.getElementById('categoryList');
+    Object.keys(categoryKeyMap).forEach(cat=>{
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `#${cat.toLowerCase().replace(/\s+/g,'')}`;
+      a.className = "block py-2 px-2 rounded hover:bg-white/3 text-white/90";
+      a.textContent = cat;
+      li.appendChild(a);
+      catList.appendChild(li);
+    });
+
+    function formatCOP(n){
+      if(n === undefined || n === null || n === "") return "";
+      return "$" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function createRow(item, showSizes=true){
+      const wrapper = document.createElement('div');
+      wrapper.className = "flex items-start justify-between gap-4";
+
+      const left = document.createElement('div'); left.className="flex-1";
+      const title = document.createElement('div'); title.className="font-semibold"; title.textContent=item.name;
+      left.appendChild(title);
+      const desc = document.createElement('div'); desc.className="text-sm text-white/70 mt-1"; desc.textContent=item.desc || "";
+      left.appendChild(desc);
+      if(item.gramajes || item.sizes){
+        const sizes = item.gramajes ? item.gramajes : item.sizes;
+        const sizesEl = document.createElement('div'); sizesEl.className="text-xs text-white/50 mt-2";
+        sizesEl.textContent = (sizes && sizes.length) ? ("Presentaciones: " + sizes.join(" • ")) : "";
+        left.appendChild(sizesEl);
+      }
+
+      const right = document.createElement('div'); right.className="flex items-center gap-3";
+      const sticker = document.createElement('div'); sticker.className="sticker-space";
+      // If item has explicit price or multiple prices show them; else leave placeholder
+      let priceHTML = '<div class="text-xs text-white/40">precio</div>';
+      if(item.price) priceHTML += `<div class="mt-2 text-lg font-bold">${formatCOP(item.price)}</div>`;
+      else if(item.price1 || item.price2) priceHTML += `<div class="mt-2 text-sm font-semibold">${item.price1?formatCOP(item.price1):''} ${item.price2?'/ '+formatCOP(item.price2):''}</div>`;
+      else if(item.priceL || item.priceInd || item.priceS || item.price250 || item.price300) {
+        // show a compact list
+        const parts = [];
+        if(item.priceL) parts.push("L "+formatCOP(item.priceL));
+        if(item.priceXL) parts.push("XL "+formatCOP(item.priceXL));
+        if(item.priceXXL) parts.push("XXL "+formatCOP(item.priceXXL));
+        if(item.priceInd) parts.push("Ind "+formatCOP(item.priceInd));
+        if(item.priceS) parts.push("S "+formatCOP(item.priceS));
+        if(item.price250) parts.push("250ml "+formatCOP(item.price250));
+        if(item.price350) parts.push("350ml "+formatCOP(item.price350));
+        if(item.price500) parts.push("500ml "+formatCOP(item.price500));
+        if(item.price300) parts.push("300ml "+formatCOP(item.price300));
+        if(item.price600) parts.push("600ml "+formatCOP(item.price600));
+        if(parts.length) priceHTML += `<div class="mt-2 text-sm font-semibold">${parts.join(' • ')}</div>`;
+      } else priceHTML += '<div class="mt-2 price-placeholder"></div>';
+      sticker.innerHTML = priceHTML;
+
+      const btn = document.createElement('button');
+      btn.className = "ml-2 text-sm px-3 py-2 bg-white/5 rounded hover:bg-white/6";
+      btn.textContent = "Ver";
+      btn.addEventListener('click', ()=> openModal(item));
+      right.appendChild(sticker);
+      right.appendChild(btn);
+
+      wrapper.appendChild(left);
+      wrapper.appendChild(right);
+      return wrapper;
+    }
+
+    function populateSection(sectionId, arr, containerId=null){
+      const container = document.getElementById((containerId?containerId:sectionId)+"Rows");
+      if(!container) return;
+      container.innerHTML = "";
+      arr.forEach(item=>{
+        const row = createRow(item);
+        container.appendChild(row);
+        const hr = document.createElement('div');
+        hr.className = "border-t border-white/6 my-3";
+        container.appendChild(hr);
+      });
+    }
+
+    function populateAlaCarta(arr){
+      const container = document.getElementById('acartaRows');
+      container.innerHTML = "";
+      arr.forEach(item=>{
+        const card = document.createElement('div');
+        card.className = "grid md:grid-cols-3 gap-4 items-center";
+        const nameBlock = document.createElement('div');
+        const title = document.createElement('div'); title.className="font-semibold"; title.textContent=item.name;
+        nameBlock.appendChild(title);
+        const desc = document.createElement('div'); desc.className="text-sm text-white/70 mt-1"; desc.textContent=item.desc;
+        nameBlock.appendChild(desc);
+
+        const gramBlock = document.createElement('div'); gramBlock.className = "text-sm text-white/70";
+        gramBlock.innerHTML = "<strong>Gramajes: </strong>" + (item.gramajes?item.gramajes.join(" / "):"--");
+
+        const stickerBlock = document.createElement('div'); stickerBlock.className = "sticker-space";
+        let placeholders = '<div class="text-xs text-white/40">precio</div>';
+        if(item.price1 || item.price2){
+          placeholders += `<div class="mt-2 text-sm font-semibold">${item.price1?formatCOP(item.price1):''} ${item.price2?'/ '+formatCOP(item.price2):''}</div>`;
+        } else {
+          placeholders += '<div class="mt-2 price-placeholder"></div>';
+        }
+        stickerBlock.innerHTML = placeholders;
+
+        // click to open modal
+        card.addEventListener('click', ()=> openModal(item));
+        card.appendChild(nameBlock);
+        card.appendChild(gramBlock);
+        card.appendChild(stickerBlock);
+        container.appendChild(card);
+        const hr = document.createElement('div'); hr.className="border-t border-white/6 my-3 md:col-span-3";
+        container.appendChild(hr);
+      });
+    }
+
+    function populateBebidas(arr){
+      const container = document.getElementById('bebidasRows');
+      container.innerHTML = "";
+      arr.forEach(item=>{
+        const wrapper = document.createElement('div'); wrapper.className="flex items-start justify-between gap-4";
+        const left = document.createElement('div'); left.className="flex-1";
+        left.innerHTML = `<div class="font-semibold">${item.name}</div><div class="text-sm text-white/70 mt-1">${item.desc || ""}</div><div class="text-xs text-white/50 mt-1">Cantidad: ${item.sizes?item.sizes.join('/') : '—'}</div>`;
+        const right = document.createElement('div'); right.className="sticker-space";
+        let rightHTML = '<div class="text-xs text-white/40">precio</div>';
+        if(item.price) rightHTML += `<div class="mt-2 text-lg font-bold">${formatCOP(item.price)}</div>`;
+        else {
+          // check variants
+          const parts = [];
+          if(item.price250) parts.push("250ml "+formatCOP(item.price250));
+          if(item.price350) parts.push("350ml "+formatCOP(item.price350));
+          if(item.price500) parts.push("500ml "+formatCOP(item.price500));
+          if(item.price300) parts.push("300ml "+formatCOP(item.price300));
+          if(item.price600) parts.push("600ml "+formatCOP(item.price600));
+          if(parts.length) rightHTML += `<div class="mt-2 text-sm font-semibold">${parts.join(' • ')}</div>`; else rightHTML += '<div class="mt-2 price-placeholder"></div>';
+        }
+        right.innerHTML = rightHTML;
+        const btn = document.createElement('button'); btn.className="ml-2 text-sm px-3 py-2 bg-white/5 rounded hover:bg-white/6"; btn.textContent="Ver";
+        btn.addEventListener('click', ()=> openModal(item));
+        right.appendChild(btn);
+        wrapper.appendChild(left);
+        wrapper.appendChild(right);
+        container.appendChild(wrapper);
+        const hr = document.createElement('div'); hr.className="border-t border-white/6 my-3";
+        container.appendChild(hr);
+      });
+    }
+
+    function populateCombos(arr){
+      const container = document.getElementById('combosRows');
+      container.innerHTML = "";
+      arr.forEach(item=>{
+        const wrapper = document.createElement('div'); wrapper.className="flex items-center justify-between gap-4";
+        wrapper.innerHTML = `<div class="flex-1"><div class="font-semibold">${item.name}</div><div class="text-sm text-white/70 mt-1">${item.desc}</div></div>`;
+        const right = document.createElement('div'); right.className="sticker-space";
+        right.innerHTML = '<div class="text-xs text-white/40">precio</div>' + (item.price? `<div class="mt-2 text-lg font-bold">${formatCOP(item.price)}</div>` : '<div class="mt-2 price-placeholder"></div>');
+        const btn = document.createElement('button'); btn.className="ml-2 text-sm px-3 py-2 bg-white/5 rounded hover:bg-white/6"; btn.textContent="Ver";
+        btn.addEventListener('click', ()=> openModal(item));
+        right.appendChild(btn);
+        wrapper.appendChild(right);
+        container.appendChild(wrapper);
+        const hr = document.createElement('div'); hr.className="border-t border-white/6 my-3"; container.appendChild(hr);
+      });
+    }
+
+    // populate rapidas & fruteria using same createRow
+    function populateRapidas(arr){
+      const container = document.getElementById('rapidasRows');
+      container.innerHTML = "";
+      arr.forEach(item=>{
+        const row = createRow(item);
+        container.appendChild(row);
+        const hr = document.createElement('div'); hr.className="border-t border-white/6 my-3";
+        container.appendChild(hr);
+      });
+    }
+    function populateFruteria(arr){
+      const container = document.getElementById('fruteriaRows');
+      container.innerHTML = "";
+      arr.forEach(item=>{
+        const row = createRow(item);
+        container.appendChild(row);
+        const hr = document.createElement('div'); hr.className="border-t border-white/6 my-3";
+        container.appendChild(hr);
+      });
+    }
+
+    // Modal logic
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalGramajes = document.getElementById('modalGramajes');
+    const modalImage = document.getElementById('modalImage');
+    const modalPrices = document.getElementById('modalPrices');
+
+    function openModal(item){
+      modalTitle.textContent = item.name;
+      modalDesc.textContent = item.desc || "";
+      modalGramajes.innerHTML = item.gramajes ? "Gramajes: " + item.gramajes.join(" / ") : (item.sizes ? "Tamaños: " + item.sizes.join(" / ") : "");
+      modalImage.src = item.img || "https://images.unsplash.com/photo-1562003383-4efb8b1e0b15?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8b3f3f4ae2df2fae6d0a6e5b4c6d4a6f";
+      // prepare price display
+      let phtml = "";
+      if(item.price) phtml = formatCOP(item.price);
+      else if(item.price1 || item.price2) phtml = (item.price1?formatCOP(item.price1):"") + (item.price2?("  /  "+formatCOP(item.price2)):"");
+      else {
+        const parts = [];
+        if(item.priceL) parts.push("L "+formatCOP(item.priceL));
+        if(item.priceXL) parts.push("XL "+formatCOP(item.priceXL));
+        if(item.priceXXL) parts.push("XXL "+formatCOP(item.priceXXL));
+        if(item.priceInd) parts.push("Ind "+formatCOP(item.priceInd));
+        if(item.priceS) parts.push("S "+formatCOP(item.priceS));
+        if(item.price250) parts.push("250ml "+formatCOP(item.price250));
+        if(item.price350) parts.push("350ml "+formatCOP(item.price350));
+        if(item.price500) parts.push("500ml "+formatCOP(item.price500));
+        if(item.price300) parts.push("300ml "+formatCOP(item.price300));
+        if(item.price600) parts.push("600ml "+formatCOP(item.price600));
+        if(parts.length) phtml = parts.join(' • '); else phtml = "Precio disponible en local";
+      }
+      modalPrices.innerHTML = phtml;
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+
+    document.getElementById('modalClose').addEventListener('click', ()=> { modal.classList.remove('flex'); modal.classList.add('hidden'); });
+    modal.addEventListener('click', (e)=> { if(e.target === modal) { modal.classList.remove('flex'); modal.classList.add('hidden'); } });
+
+    // Initialize UI
+    document.addEventListener('DOMContentLoaded', ()=>{
+      populateSection('desayunos', MENU.Desayunos);
+      populateSection('almuerzos', MENU.Almuerzos);
+      populateAlaCarta(MENU["A la Carta"]);
+      populateRapidas(MENU["Comidas Rápidas"]);
+      populateFruteria(MENU.Frutería);
+      populateBebidas(MENU.Bebidas);
+      populateCombos(MENU.Combos);
+
+      // mobile menu open
+      const btnOpen = document.getElementById('btn-open-menu');
+      btnOpen.addEventListener('click', ()=> {
+        const overlay = document.createElement('div');
+        overlay.className = "fixed inset-0 bg-black/70 z-50 grid place-items-start p-6";
+        const box = document.createElement('div');
+        box.className = "bg-black rounded-lg p-4 w-full max-w-sm";
+        const closeBtn = document.createElement('button');
+        closeBtn.className = "mb-4 px-3 py-2 bg-white/5 rounded"; closeBtn.textContent = "Cerrar";
+        closeBtn.addEventListener('click', ()=> document.body.removeChild(overlay));
+        box.appendChild(closeBtn);
+        const list = document.createElement('ul'); list.className="space-y-3";
+        Object.keys(categoryKeyMap).forEach(cat=>{
+          const li = document.createElement('li');
+          const a = document.createElement('a'); a.href = `#${cat.toLowerCase().replace(/\s+/g,'')}`; a.textContent=cat;
+          a.className = "block py-3 px-2 rounded hover:bg-white/3 text-white/90";
+          li.appendChild(a); list.appendChild(li);
+        });
+        box.appendChild(list);
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+      });
+    });
+  </script>
+
+</body>
+</html>
